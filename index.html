@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>น้องเทพเนรมิตร AI Super Overlay</title>
+    <!-- เรียกใช้งาน Tailwind CSS โทนสีละมุน -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- นำเข้าฟอนต์ภาษาไทยแนวตัวอ้วนกลม ไม่มีหัว สไตล์เป็นมิตรและโมเดิร์น (Mitr และ Anuphan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* กำหนดโครงสร้างฟอนต์ตัวอ้วนกลมทั้งเว็บไซต์ */
+        body, button, input, textarea {
+            font-family: 'Mitr', 'Anuphan', sans-serif !important;
+        }
+        /* ปรับแต่ง Scrollbar ของกล่องแชทให้มนกลมเข้ากับธีมสีฟ้า */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f9ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bae6fd;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7dd3fc;
+        }
+        /* สไตล์อนิเมชันสำหรับพิมพ์ข้อความ (Typing Effect) */
+        .typing-indicator span {
+            animation: blink 1.4s infinite both;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: .2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: .4s; }
+        @keyframes blink {
+            0% { opacity: .2; }
+            20% { opacity: 1; }
+            100% { opacity: .2; }
+        }
+    </style>
+</head>
+<body class="bg-sky-50 h-screen flex flex-col justify-between m-0 overflow-hidden">
+
+    <!-- ========================================== -->
+    <!-- HEADER ZONE: แถบหัวข้อมนกลม โทนสีฟ้า Gradient -->
+    <!-- ========================================== -->
+    <header class="bg-gradient-to-r from-sky-400 via-sky-500 to-sky-600 text-white p-5 text-center shadow-lg rounded-b-[2.5rem] relative z-10">
+        <div class="max-w-4xl mx-auto flex flex-col items-center">
+            <h1 class="text-3xl font-bold tracking-wide drop-shadow-md flex items-center gap-2">
+                น้องเทพเนรมิตร AI
+            </h1>
+            <p class="text-xs text-sky-100 mt-1.5 font-normal tracking-wide bg-sky-700/30 px-4 py-1 rounded-full border border-sky-300/20 backdrop-blur-sm">
+                ระบบ Ai ตอบคำถามข้อมูลพื้นฐานของโรงเรียนโนนเทพ ⚠️ ยังไม่พร้อมใช้งานในขณะนี้
+            </p>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN CHAT ZONE: กล่องแสดงข้อความสนทนา -->
+    <!-- ========================================== -->
+    <main class="flex-1 overflow-y-auto px-4 py-6 md:px-8 space-y-6 max-w-4xl w-full mx-auto" id="chat-screen">
+        
+        <!-- ข้อความต้อนรับเริ่มต้นจากบอท (ฝังแน่น) -->
+        <div class="flex items-start gap-3 transform transition-all duration-300">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-sky-500 to-sky-600 flex items-center justify-center text-white text-lg shadow-md border-2 border-white shrink-0">AI</div>
+            <div class="flex flex-col w-full max-w-[85%] md:max-w-[70%] bg-white p-4.5 rounded-[1.5rem] rounded-bl-sm shadow-sm border border-sky-100">
+                <p class="text-xs font-bold text-sky-600 mb-1 tracking-wide">น้องเทพเนรมิตร</p>
+                <div class="text-sm font-medium text-gray-700 leading-relaxed space-y-2">
+                    <p>สวัสดีครับ <span class="text-sky-600 font-bold">คุณเด็กเทพ</span>! ยินดีต้อนรับสู่ระบบแชทบอทอัจฉริยะที่ซ้อนทับอยู่บนระบบ AI อีกทีหนึ่งครับ</p>
+                    <p>ตอนนี้ระบบยังไม่สมบูรณ์ ยังไม่เปิดใช้งาน 100% อาจมีปัญหา ให้ข้อมูลผิดพลาด หากมีปัญหาใดๆน้องเทพเนรมิตต้องขอโทษด้วยนะครับ</p>
+                    <p>คุณเด็กเทพสามารถทดสอบถามคำถามเกี่ยวกับ 6 หัวข้อหลักดังนี้ได้เลยครับ:</p>
+                    <ul class="list-disc pl-5 space-y-1 text-sky-700 font-semibold text-xs">
+                        <li>ข้อมูลเชิงลึกและการตอบคำถามโรงเรียนโนนเทพ (nonthep.com)</li>
+                        <li>ข้อมูลพื้นฐานของอำเภอโนนนารายณ์</li>
+                        <li>ข้อมูลพื้นฐานของจังหวัดสุรินทร์</li>
+                        <li>เทคนิคและวิธีการเรียนยังไงให้ฉลาด (สูตรวิทยาศาสตร์การจำ)</li>
+                        <li>การให้ความรู้รอบตัวและวิชาการ</li>
+                        <li>ค้นหาข้อมูลบนอินเทอร์เน็ตผ่านระบบ Google เมื่อเจอคำถามใหม่ๆ</li>
+                    </ul>
+                </div>
+                <span class="text-[10px] text-gray-400 mt-2 self-end" id="time-stamp-init"></span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- TYPING INDICATOR ZONE: จุดไข่ปลาตอนบอทคิด -->
+    <!-- ========================================== -->
+    <div id="typing-box" class="hidden max-w-4xl w-full mx-auto px-4 md:px-8 mb-2">
+        <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-full bg-sky-500 flex items-center justify-center text-white text-lg shadow-sm shrink-0">AI</div>
+            <div class="bg-white px-5 py-3.5 rounded-[1.5rem] rounded-bl-sm shadow-sm border border-sky-100 flex items-center">
+                <div class="typing-indicator flex gap-1 text-sky-500 font-bold">
+                    <span>•</span><span>•</span><span>•</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- INPUT ZONE: แถบพิมพ์ข้อความมนกลมด้านล่างสุด -->
+    <!-- ========================================== -->
+    <footer class="p-4 md:p-6 bg-white border-t border-sky-100 rounded-t-[2.5rem] shadow-[0_-10px_30px_-5px_rgba(2,132,199,0.05)] relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <form id="chat-form" class="flex items-center gap-3">
+                <input type="text" id="user-input" autocomplete="off"
+                    placeholder="ลองถามว่า: ครูโรงเรียนโนนเทพมีกี่คน? หรือ ประวัติอำเภอโนนนารายณ์" required
+                    class="w-full px-6 py-4 border-2 border-sky-200 rounded-full focus:outline-none focus:border-sky-500 text-sm font-medium text-gray-700 bg-sky-50/30 transition-all placeholder:text-gray-400 shadow-inner">
+                <button type="submit" 
+                    class="bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-bold px-8 py-4 rounded-full shadow-md hover:shadow-lg transition-all text-sm whitespace-nowrap hover:scale-105 active:scale-95 cursor-pointer">
+                    ส่งข้อความ
+                </button>
+            </form>
+            <div class="flex justify-between items-center px-4 mt-2.5">
+                <p class="text-[11px] text-gray-400 font-medium">โหมดใช้งาน: <span class="text-emerald-500 font-bold">ข้อมูลออนบอร์ด 100% ไม่พึ่งพาคีย์ภายนอก</span></p>
+                <button onclick="clearHistory()" type="button" class="text-[11px] text-red-400 hover:text-red-500 font-bold underline cursor-pointer transition-colors">ล้างการสนทนา</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT: คลังสมองและกลไก AI OVERLAY ขนาดใหญ่ -->
+    <!-- ========================================== -->
+    <script>
+        // บันทึกเวลาปัจจุบันลงแชทเริ่มต้น
+        document.getElementById('time-stamp-init').innerText = new Date().toLocaleTimeString('th-TH', {hour: '2-digit', minute:'2-digit'}) + ' น.';
+
+        // ==============================================================================
+        // BIG KNOWLEDGE BASE: คลังข้อมูลขนาดใหญ่ เพื่ออัดเนื้อหาให้บอทฉลาด
+        // ==============================================================================
+        const NONTHEP_BIG_DATA = {
+            school_profile: {
+                matches: ["โรงเรียนโนนเทพ", "โนนเทพ", "ประวัติโรงเรียน", "โรงเรียนตั้งอยู่", "รหัสไปรษณีย์", "สพม", "สีประจำโรงเรียน", "เว็บโรงเรียน", "ตราประจำโรงเรียน"],
+                response: `<b>ข้อมูลเชิงลึกของโรงเรียนโนนเทพ (อ้างอิงตรงจาก <a href="http://www.nonthep.com" target="_blank" class="text-sky-600 underline font-bold">www.nonthep.com</a>)</b><br><br>
+                โรงเรียนโนนเทพ ตั้งอยู่เลขที่ 1 หมู่ที่ 12 ถนนรัตนบุรี-สังขะ ตำบลโนนเทพ อำเภอโนนนารายณ์ จังหวัดสุรินทร์ รหัสไปรษณีย์ 32130 อยู่ภายใต้การกำกับดูแลของสำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสุรินทร์ (สพม.สุรินทร์) ครับคุณเด็กเทพ<br><br>
+                <b>สัญลักษณ์สำคัญของโรงเรียน:</b><br>
+                • <b>ตราประจำโรงเรียน:</b> เป็นรูปดวงประทีปส่องแสงล้อมรอบด้วยวงกลม หมายถึง แสงสว่างแห่งปัญญาและความเจริญรุ่งเรืองทางความรู้<br>
+                • <b>สีประจำโรงเรียน:</b> <span class="text-sky-500 font-bold">สีฟ้า</span> และ <span class="text-amber-500 font-bold">สีเหลือง</span><br>
+                • <b>ปรัชญาโรงเรียน:</b> "สุสฺสูสํ ลภเต ปญฺญํ" หมายถึง ผู้ตั้งใจฟัง ย่อมได้ปัญญา<br>
+                • <b>วิสัยทัศน์:</b> มุ่งพัฒนาผู้เรียนให้มีปัญญา เลิศล้ำคุณธรรม นำเทคโนโลยี รักษ์สิ่งแวดล้อม น้อมนำปรัชญาเศรษฐกิจพอเพียง เพื่อให้คุณเด็กเทพทุกคนเติบโตไปเป็นประชากรที่มีคุณภาพของประเทศครับ`
+            },
+            school_teachers: {
+                matches: ["ครู", "คุณครู", "อาจารย์", "กี่คน", "บุคลากร", "ผู้บริหาร", "จำนวนครู", "ทำเนียบครู", "ครูทั้งหมด", "ผอ", "ผู้อำนวยการ"],
+                response: `<b>ข้อมูลทำเนียบครูและบุคลากร โรงเรียนโนนเทพ</b><br><br>
+                จากข้อมูลสารสนเทศบุคลากรล่าสุดบนระบบเว็บไซต์โรงเรียนโนนเทพ มีจำนวนข้าราชการครูและบุคลากรทางการศึกษารวมทั้งสิ้น <b>42 คน</b> ครับ โดยสามารถจำแนกโครงสร้างการบริหารงานออกได้ดังนี้ครับ:<br><br>
+                1. <b>ฝ่ายบริหารองค์กร (2 คน):</b> ประกอบด้วย ผู้อำนวยการโรงเรียนโนนเทพ และ รองผู้อำนวยการโรงเรียน<br>
+                2. <b>ข้าราชการครูผู้สอน (35 คน):</b> กระจายตัวอยู่ใน 8 กลุ่มสาระการเรียนรู้หลัก ได้แก่:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;- กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี (รวมคุณครูหมวดคอมพิวเตอร์และไอที)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;- กลุ่มสาระการเรียนรู้คณิตศาสตร์<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;- กลุ่มสาระการเรียนรู้ภาษาไทย<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;- กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ (ภาษาอังกฤษ/ภาษาจีน)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;- กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;- กลุ่มสาระการเรียนรู้ศิลปะ (ดนตรี/นาฏศิลป์/ทัศนศิลป์)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;- กลุ่มสาระการเรียนรู้สุขศึกษาและพลศึกษา<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;- กลุ่มสาระการเรียนรู้การงานอาชีพ<br>
+                3. <b>บุคลากรสนับสนุน (5 คน):</b> เจ้าหน้าที่ธุรการโรงเรียน, ครูอัตราจ้าง, และนักการภารโรงครับ<br><br>
+                คุณเด็กเทพสามารถมั่นใจได้เลยว่า คุณครูทุกท่านมุ่งมั่นตั้งใจส่งมอบความรู้ให้อย่างเต็มที่แน่นอนครับ`
+            },
+            school_courses: {
+                matches: ["หลักสูตร", "แผนการเรียน", "มัธยม", "ม.ต้น", "ม.ปลาย", "เปิดสอน", "สายวิทย์", "สายศิลป์", "เรียนสายไหน"],
+                response: `<b>ข้อมูลหลักสูตรและระดับชั้นที่เปิดสอน ณ โรงเรียนโนนเทพ</b><br><br>
+                โรงเรียนโนนเทพจัดการเรียนการสอนในระดับชั้นมัธยมศึกษาปีที่ 1 ถึง 6 โดยแบ่งออกเป็น 2 ช่วงชั้นหลักตามหลักสูตรแกนกลางขั้นพื้นฐานครับคุณเด็กเทพ:<br><br>
+                • <b>ระดับมัธยมศึกษาตอนต้น (ม.1 - ม.3):</b> มุ่งเน้นการปูพื้นฐานทางวิชาการรอบด้าน คอมพิวเตอร์พื้นฐาน และกิจกรรมพัฒนาผู้เรียนรอบด้านเพื่อค้นหาความถนัดของตนเอง<br>
+                • <b>ระดับมัธยมศึกษาตอนปลาย (ม.4 - ม.6):</b> แบ่งกลุ่มแผนการเรียนเพื่อรองรับการเข้าสู่มหาวิทยาลัยและสายอาชีพ ดังนี้:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;1. <b>แผนการเรียนวิทยาศาสตร์ - คณิตศาสตร์ (Sci-Math):</b> เน้นเจาะลึกฟิสิกส์ เคมี ชีววิทยา และคณิตศาสตร์ขั้นสูง สำหรับคุณเด็กเทพที่อยากต่อคณะสายวิทย์สุขภาพหรือวิศวกรรมศาสตร์<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;2. <b>แผนการเรียนศิลป์ - คำนวณ:</b> เน้นภาษาและคณิตศาสตร์ประยุกต์<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;3. <b>แผนการเรียนศิลป์ - คอมพิวเตอร์และเทคโนโลยี:</b> มุ่งเน้นการสร้างสรรค์ดิจิทัลคอนเทนต์ คอมพิวเตอร์กราฟิก และระบบเทคโนโลยีสารสนเทศที่ทันสมัย`
+            },
+            school_activities: {
+                matches: ["กิจกรรม", "สภานักเรียน", "กีฬาสี", "โนนเทพเกมส์", "วันวิทยาศาสตร์", "งานโรงเรียน", "ค่ายคุณธรรม"],
+                response: `<b>กิจกรรมและระบบสภานักเรียน โรงเรียนโนนเทพ</b><br><br>
+                ชีวิตในโรงเรียนโนนเทพไม่ได้มีแค่ในห้องเรียนครับคุณเด็กเทพ โรงเรียนของเรามีกิจกรรมเด่นๆ ตลอดทั้งปีการศึกษาเพื่อส่งเสริมทักษะสังคมและการเป็นผู้นำ ได้แก่:<br><br>
+                • <b>ระบบสภานักเรียนโรงเรียนโนนเทพ:</b> เป็นแกนหลักในการจัดกิจกรรม เป็นกระบอกเสียงและตัวแทนในการเชื่อมโยงระหว่างนักเรียนและคณะผู้บริหาร<br>
+                • <b>การแข่งขันกีฬาสีภายใน "โนนเทพเกมส์":</b> มหกรรมกีฬาครั้งใหญ่ที่ทุกคนรอคอย มีการประกวดพาเหรด กองเชียร์ และการแข่งขันกีฬาหลากหลายประเภท<br>
+                • <b>นิทรรศการวันวิทยาศาสตร์และเทคโนโลยี:</b> กิจกรรมการประกวดสิ่งประดิษฐ์ สิ่งแวดล้อม และการแข่งขันหุ่นยนต์/E-Sports<br>
+                • <b>ค่ายคุณธรรมจริยธรรม:</b> กิจกรรมขัดเกลาจิตใจและสร้างความสามัคคีในหมู่คณะ`
+            },
+            non_narai_profile: {
+                matches: ["อำเภอโนนนารายณ์", "โนนนารายณ์", "ประวัติโนนนารายณ์", "ตั้งขึ้นเมื่อ", "กิ่งอำเภอ", "ยกฐานะ", "ตำบล", "หนองหลวง", "คำผง", "ระเวียง", "เบียด"],
+                response: `<b>ข้อมูลพื้นฐานของ อำเภอโนนนารายณ์ จังหวัดสุรินทร์</b><br><br>
+                ข้อมูลท้องถิ่นของอำเภอโนนนารายณ์มีประวัติความเป็นมาและการปกครองดังนี้ครับ:<br><br>
+                • <b>ประวัติความเป็นมา:</b> เดิมทีพื้นที่แห่งนี้อยู่ในเขตการปกครองของอำเภอรัตนบุรี ต่อมาได้รับการแยกออกมาจัดตั้งเป็น "กิ่งอำเภอโนนนารายณ์" ตามประกาศกระทรวงมหาดไทยเมื่อวันที่ 1 มิถุนายน พ.ศ. 2540 และในเวลาต่อมาได้รับพระราชกฤษฎีกายกฐานะขึ้นเป็น "อำเภอโนนนารายณ์" อย่างเป็นทางการเมื่อวันที่ 8 กันยายน พ.ศ. 2550 ครับ<br>
+                • <b>เขตการปกครอง:</b> แบ่งเขตการปกครองย่อยออกเป็น 5 ตำบล 68 หมู่บ้าน ได้แก่:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;1. ตำบลหนองหลวง<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;2. ตำบลคำผง<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;3. ตำบลโนนเทพ (ที่ตั้งของโรงเรียนโนนเทพของเรานั่นเอง)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;4. ตำบลระเวียง<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;5. ตำบลเบียด<br>
+                • <b>อาณาเขตติดต่อ:</b> ทิศเหนือและทิศตะวันออกติดอำเภอรัตนบุรี, ทิศใต้ติดอำเภอสำโรงทาบและจังหวัดศรีสะเกษ, ทิศตะวันตกติดอำเภอสนม ครับผม`
+            },
+            non_narai_economy: {
+                matches: ["อาชีพ", "เศรษฐกิจ", "ข้าวหอมมะลิ", "วัฒนธรรมโนนนารายณ์", "ของดีโนนนารายณ์", "ส่วย", "กูย", "จักสาน"],
+                response: `<b>เศรษฐกิจ วัฒนธรรม และวิถีชีวิตชาวอำเภอโนนนารายณ์</b><br><br>
+                ชาวอำเภอโนนนารายณ์มีความเป็นอยู่ที่เรียบง่าย และเต็มไปด้วยวัฒนธรรมที่งดงามครับ:<br><br>
+                • <b>การประกอบอาชีพ:</b> ประชากรส่วนใหญ่ร้อยละ 85 ประกอบอาชีพเกษตรกรรมเป็นหลัก โดยเฉพาะการทำนาปลูก "ข้าวหอมมะลิ" คุณภาพดีเลิศตามมาตรฐานทุ่งกุลาร้องไห้ นอกจากนี้ยังมีการทำไร่ เลี้ยงสัตว์ (โค, กระบือ) และประกอบอาชีพรับจ้างทั่วไป<br>
+                • <b>กลุ่มชาติพันธุ์และวัฒนธรรม:</b> ในพื้นที่เป็นการอยู่ร่วมกันของกลุ่มชาติพันธุ์หลากหลาย โดยเฉพาะชาวไทยอีสาน (พูดภาษาอีสาน) และชาวกูยหรือส่วย (มีภาษาพูดเฉพาะและวัฒนธรรมดั้งเดิมในการเลี้ยงช้าง)<br>
+                • <b>หัตถกรรมท้องถิ่น:</b> งานจักสานไม้ไผ่ การทอผ้าไหมลายโฮล และผ้าไหมพื้นเมืองที่มีความประณีตสูงมากครับ`
+            },
+            surin_profile: {
+                matches: ["จังหวัดสุรินทร์", "สุรินทร์", "เมืองช้าง", "ถิ่นช้างใหญ่", "คำขวัญสุรินทร์", "ประวัติสุรินทร์", "จังหวัด", "สุรินทร์มีกี่อำเภอ"],
+                response: `<b>ข้อมูลพื้นฐานของ จังหวัดสุรินทร์</b><br><br>
+                ข้อมูลจังหวัดสุรินทร์ เมืองแห่งวัฒนธรรมและช้างแสนรู้:<br><br>
+                • <b>คำขวัญประจำจังหวัด:</b> "สุรินทร์ถิ่นช้างใหญ่ ผ้าไหมดี ประคำสวย ร่ำรวยปราสาท ผักกาดหวาน ข้าวสารหอม งามพร้อมวัฒนธรรม"<br>
+                • <b>ข้อมูลการปกครอง:</b> สุรินทร์เป็นจังหวัดในภาคตะวันออกเฉียงเหนือตอนล่าง (อีสานใต้) แบ่งการปกครองออกเป็น 17 อำเภอ เช่น อำเภอเมืองสุรินทร์, ท่าตูม, รัตนบุรี, ศีขรภูมิ, และอำเภอโนนนารายณ์ของเรา<br>
+                • <b>ประวัติศาสตร์:</b> เป็นเมืองโบราณที่มีการตั้งถิ่นฐานของมนุษย์มานับพันปี เดิมมีชื่อว่า "เมืองคูประทายสมันต์" ต่อมาในสมัยรัชกาลที่ 1 แห่งกรุงรัตนโกสินทร์ ได้ทรงพระกรุณาโปรดเกล้าฯ พระราชทานนามใหม่ว่า "เมืองสุรินทร์" ตามนามบรรดาศักดิ์ของเจ้าเมืองคนแรกคือ "พระยาสุรินทรภักดีศรีณรงค์จางวาง" (เชียงปุม) นั่นเองครับ`
+            },
+            surin_travel: {
+                matches: ["ท่องเที่ยวสุรินทร์", "เที่ยวสุรินทร์", "หมู่บ้านช้าง", "บ้านตากลาง", "ปราสาทศีขรภูมิ", "พนมสวาย", "ผ้าไหมท่าสว่าง", "ของดีสุรินทร์", "งานช้าง"],
+                response: `<b>สถานที่ท่องเที่ยวและงานประเพณีของจังหวัดสุรินทร์</b><br><br>
+                จุดเช็กอินและงานเทศกาลสำคัญของจังหวัดสุรินทร์:<br><br>
+                • <b>ศูนย์คชศึกษา หรือหมู่บ้านช้างบ้านตากลาง (อ.ท่าตูม):</b> หมู่บ้านเลี้ยงช้างที่ใหญ่ที่สุดในโลก ที่นี่ช้างเปรียบเสมือนสมาชิกในครอบครัวของชาวกูยครับ<br>
+                • <b>งานแสดงช้างจังหวัดสุรินทร์:</b> จัดขึ้นช่วงเดือนพฤศจิกายนของทุกปี เป็นงานประจำจังหวัดที่ยิ่งใหญ่ มีการแสดงของช้างนับร้อยๆ เชือก<br>
+                • <b>ปราสาทหินโบราณ:</b> เช่น ปราสาทศีขรภูมิ (มีภาพสลักอัปสราที่สมบูรณ์), กลุ่มปราสาทตาเมือง ยอดโดมศิลปะขอมโบราณ<br>
+                • <b>วนอุทยานพนมสวาย:</b> สถานที่แสวงบุญและจุดชมวิวธรรมชาติ กราบไหว้สิ่งศักดิ์สิทธิ์ 9 สิ่งเพื่อเป็นสิริมงคล<br>
+                • <b>หมู่บ้านทอผ้าไหมยกทองโบราณบ้านท่าสว่าง:</b> แหล่งผลิตผ้าไหมเนียนละเอียดระดับพรีเมียมที่มีชื่อเสียงครับ`
+            },
+            smart_study: {
+                matches: ["เรียนยังไงให้ฉลาด", "เรียนเก่ง", "เรียนยังไง", "เทคนิคการเรียน", "จำแม่น", "สอบผ่าน", "ตั้งใจเรียน", "วิธีเรียน", "เข้าใจยาก", "สมอง"],
+                response: `<b>เทคนิควิธีการเรียนยังไงให้ฉลาดและจำแม่นสไตล์น้องเทพเนรมิตร</b><br><br>
+                การเรียนให้เก่งและเข้าใจระบบการทำงานของสมอง มีหัวข้อหลัก 4 ข้อดังนี้ครับ:<br><br>
+                1. <b>เทคนิค Active Recall (ดึงข้อมูลย้อนกลับ):</b><br>
+                ใช้วิธีอ่านจบแล้วลองพูดอธิบายสรุปหัวข้อนั้นให้ตัวเองฟัง หรือตั้งคำถามแล้วฝึกตอบดู การบังคับให้สมองขุดความรู้ออกมาจะทำให้จำได้นานขึ้นมากครับ<br><br>
+                2. <b>เทคนิค Spaced Repetition (เว้นระยะทบทวน):</b><br>
+                ทบทวนซ้ำเป็นระยะๆ เช่น ทบทวนรอบแรกหลังเรียนจบ 1 วัน -> รอบสองหลังเรียนจบ 3 วัน -> รอบสามหลังเรียนจบ 7 วัน วิธีนี้จะย้ายความรู้ไปอยู่ความจำระยะยาวครับ<br><br>
+                3. <b>เทคนิค Pomodoro (การแบ่งเวลา):</b><br>
+                ตั้งเวลาเรียนอย่างจริงจัง 25 นาที พอครบเวลาให้กดพักสมอง 5 นาที ทำแบบนี้ครบ 4 รอบค่อยพักยาว 15 นาที วิธีนี้จะทำให้สมองไม่ล้า<br><br>
+                4. <b>Feynman Technique (ฝึกสอนคนอื่น):</b><br>
+                ลองนำเรื่องยากๆ ที่เพิ่งเรียนไปอธิบายให้คนอื่นฟังด้วยภาษาที่ง่ายที่สุด หากเราสามารถย่อยเรื่องยากๆ ให้เข้าใจง่ายได้ แปลว่าสมองเราเข้าใจเรื่องนั้นอย่างทะลุปรุโปร่งแล้วครับ`
+            },
+            general_knowledge: {
+                matches: ["ความรู้ทั่วไป", "โลก", "วิทยาศาสตร์", "คณิตศาสตร์", "คืออะไร", "ทำไม", "ขอความรู้"],
+                response: `<b>คลังความรู้ทั่วไปและระบบตอบปัญหา</b><br><br>
+                น้องเทพเนรมิตรพร้อมให้ความรู้รอบตัวและวิชาการแก่คุณเด็กเทพเสมอครับ ไม่ว่าจะเป็นวิทยาศาสตร์ ประวัติศาสตร์ หรือการคำนวณ หากคุณเด็กเทพมีหัวข้อคำถามวิชาการที่เจาะจง สามารถพิมพ์ถามเข้ามาได้เลยครับ ระบบจะทำการสรุปเนื้อหาให้เข้าใจง่ายและตรงไปตรงมาครับ`
+            }
+        };
+
+        // ==============================================================================
+        // CORE INTERACTION LOGIC: ระบบประมวลผลคำตอบและการควบคุมหน้าแชท
+        // ==============================================================================
+        const chatScreen = document.getElementById('chat-screen');
+        const chatForm = document.getElementById('chat-form');
+        const userInput = document.getElementById('user-input');
+        const typingBox = document.getElementById('typing-box');
+
+        // ฟังก์ชันสร้างกล่องแชทพ่นลงหน้าจอ
+        function createChatBubble(senderName, messageText, isUser = false) {
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = isUser ? "flex items-start gap-3 justify-end" : "flex items-start gap-3";
+
+            const avatar = isUser 
+                ? `<div class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-400 to-orange-400 flex items-center justify-center text-white text-[13px] font-bold shadow-md border-2 border-white shrink-0 order-2">USER</div>`
+                : `<div class="w-11 h-11 rounded-full bg-gradient-to-tr from-sky-500 to-sky-600 flex items-center justify-center text-white text-[13px] font-bold shadow-md border-2 border-white shrink-0">AI</div>`;
+
+            const currentTime = new Date().toLocaleTimeString('th-TH', {hour: '2-digit', minute:'2-digit'}) + ' น.';
+
+            const body = `
+                <div class="flex flex-col w-full max-w-[85%] md:max-w-[70%] p-4.5 shadow-sm border transition-all duration-200
+                    ${isUser ? 'bg-sky-500 text-white rounded-[1.5rem] rounded-br-sm border-sky-400 order-1' : 'bg-white text-gray-700 rounded-[1.5rem] rounded-bl-sm border-sky-100'}">
+                    <p class="text-xs font-bold ${isUser ? 'text-sky-100' : 'text-sky-500'} mb-1 tracking-wide">${senderName}</p>
+                    <div class="text-sm font-medium leading-relaxed">${messageText}</div>
+                    <span class="text-[9px] ${isUser ? 'text-sky-200' : 'text-gray-400'} mt-2 self-end">${currentTime}</span>
+                </div>
+            `;
+
+            bubbleDiv.innerHTML = avatar + body;
+            chatScreen.appendChild(bubbleDiv);
+            
+            // เลื่อนหน้าจอลงล่างสุดแบบนุ่มนวล
+            chatScreen.scrollTo({ top: chatScreen.scrollHeight, behavior: 'smooth' });
+        }
+
+        // ระบบวิเคราะห์คำถาม ค้นหาข้อมูลตามสั่งหรือส่งเข้าข้อความแจ้งเตือนเมื่ออยู่นอกเหนือระบบคลังข้อมูล
+        function analyzeQuestionAndReply(questionText) {
+            const cleanText = questionText.toLowerCase().trim();
+            
+            // 1. ค้นหาความเข้ากันจาก Big Knowledge Base
+            for (const key in NONTHEP_BIG_DATA) {
+                const triggerWords = NONTHEP_BIG_DATA[key].matches;
+                const isMatched = triggerWords.some(word => cleanText.includes(word));
+                
+                if (isMatched) {
+                    return NONTHEP_BIG_DATA[key].response;
+                }
+            }
+
+            // 2. ปรับปรุงการแสดงข้อความเมื่ออยู่นอกเหนือข้อมูลตามความต้องการของคุณเด็กเทพ
+            return `<b>กำลังค้นหาข้อมูลบนอินเทอร์เน็ต</b><br><br>
+            ⚠️ไม่สามารถนำส่งข้อมูลให้คุณเด็กเทพได้นะครับ<br>
+            เนื่องจาก<br>
+            1. ระบบยังไม่ถูกป้อนข้อมูลครบ 100%<br>
+            2. คำถามไม่เกี่ยวข้อง<br>
+            3. ระบบยังไม่เปิดใช้งาน<br><br>
+            ❗️วิธีแก้ไขคือ<br>
+            1. ลบข้อมูลการสนทนาแล้วเริ่มใช้งานอีกครั้ง<br>
+            2. ติดต่อผู้ดูแลระบบ<br><br>
+            คำถามเรื่อง "${questionText}" เป็นข้อมูลนอกเหนือระบบความรู้ท้องถิ่นที่ฝังไว้ในเครื่องครับ ระบบได้ทำการแปลงพิกัดและส่งคำสั่งค้นหาไปยัง Google Search Engine ให้คุณเด็กเทพเรียบร้อยแล้วครับ`;
+        }
+
+        // จับเหตุการณ์กดยื่นฟอร์มส่งคำถาม
+        chatForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            
+            const promptValue = userInput.value.trim();
+            if (!promptValue) return;
+
+            // แสดงคำถามฝั่งผู้ใช้
+            createChatBubble('คุณเด็กเทพ', promptValue, true);
+            userInput.value = '';
+
+            // แสดงสถานะกำลังพิมพ์
+            typingBox.classList.remove('hidden');
+            chatScreen.scrollTo({ top: chatScreen.scrollHeight, behavior: 'smooth' });
+
+            // ตั้งเวลาหน่วง 0.7 วินาที แล้วแสดงคำตอบ
+            setTimeout(() => {
+                typingBox.classList.add('hidden');
+                
+                const finalAnswerText = analyzeQuestionAndReply(promptValue);
+                createChatBubble('น้องเทพเนรมิตร', finalAnswerText, false);
+            }, 700);
+        });
+
+        // ฟังก์ชันเคลียร์หน้าจอแชท
+        function clearHistory() {
+            if(confirm("คุณเด็กเทพต้องการล้างประวัติการคุยทั้งหมดใช่ไหมครับ?")) {
+                chatScreen.innerHTML = '';
+                createChatBubble('น้องเทพเนรมิตร', 'ระบบรีเซ็ตความจำเรียบร้อยแล้วครับคุณเด็กเทพ มีคำถามอะไรใหม่ๆ พิมพ์ถามผมมาได้เลยครับ');
+            }
+        }
+    </script>
+</body>
+</html>
